@@ -505,7 +505,7 @@ This guide explains how different noise filters work with different types of sig
 - **Gaussian Filtering** : Produces smooth curves and natural signal flow, but struggles with abrupt changes and extreme outliers.  
 - **Savitzky‑Golay Filtering** : Excels at preserving waveforms, trends, and mixed frequencies; ideal for scientific data and smooth curve analysis.  
 
-**Overall** : Binomial Median Filtering demonstrates the highest aggregate performance across diverse signal types and evaluation metrics. GWMF provides a versatile alternative, especially strong for occasional spikes and noisy smooth‑curve scenarios, while other filters retain niche strengths in specific contexts.
+**Overall** : Binomial Weighted Median Filtering demonstrates the highest aggregate performance across diverse signal types and evaluation metrics. GWMF provides a versatile alternative, especially strong for occasional spikes and noisy smooth‑curve scenarios, while other filters retain niche strengths in specific contexts.
 
 ## What Is Pascal's Triangle?
 Pascal's Triangle is a triangle of numbers built like this : 
@@ -524,22 +524,22 @@ Row 5 :　　1　 4 　6　 4　 1<br>
 Filters like **Binomial Averaging** use rows from Pascal's Triangle as weights. Bigger numbers in the middle give more importance to center values when filtering.
 
 ## Filter Descriptions
-- **Rectangular Averaging (Moving Average)**<br>
+- **Rectangular Averaging (Moving Average)** <br>
   Adds up a group of points and divides by how many there are. It's simple and fast. Best for removing constant buzz or small jitters.
 
-- **Binomial Averaging**<br>
+- **Binomial Averaging** <br>
   Like a moving average, but with weights from Pascal's Triangle. The center gets more focus. Keeps the shape of your signal better while smoothing small noise.
 
-- **Binomial Median Filtering**<br>
+- **Binomial Weighted Median Filtering (BWMF)** <br>
   Sorts nearby values and picks the middle one, using extra weight for the center. Removes sharp spikes while keeping the signal shape.
   
 - **Gaussian Weighted Median Filtering (GWMF)** <br>
   Computes a median using Gaussian weights within the kernel window. It preserves smooth curves with robustness to occasional spikes. In Adaptive mode, the window shrinks symmetrically (`symR = min(r, min(i, n−1−i))`, `W = 2·symR + 1`), weights are sub‑extracted from the pre‑computed full‑size `(2r + 1)` Gaussian array at offset `(r − symR)` and re‑normalized; alpha blending applies at runtime.
 
-- **Gaussian Filtering**<br>
+- **Gaussian Filtering** <br>
   Uses a bell-shaped curve for weights. Very smooth, but may let sharp jumps stay.
 
-- **Savitzky‑Golay Filtering**<br>
+- **Savitzky‑Golay Filtering** <br>
   Fits tiny curves to chunks of data. Keeps wave shapes and slow changes almost perfectly, but not as strong for sudden spikes.
 
 ### Example of Using Pascal's Triangle in Filtering
@@ -1554,7 +1554,7 @@ In Adaptive mode, the window shrinks symmetrically (`symR = min(r, min(i, n−1�
 Computes the median of values in the window, weighted by binomial coefficients, to reduce noise while preserving edges.  
   
 > [!Note]
-> Labeled internally as "Weighted Median" (using binomial weights). README refers to it as "Binomial Median Filtering" - both denote the same weighted-median operation.
+> Labeled internally as "Weighted Median" (using binomial weights). README refers to it as "Binomial Weighted Median Filtering" - both denote the same weighted-median operation.
 
 #### Principle
 Median filtering is robust against outliers; binomial weights bias the median toward center points.
@@ -2324,7 +2324,7 @@ Columns include :
 - Initial Dataset
 - Rectangular Averaging (no alpha blend)
 - Binomial Averaging (alpha‑blended)
-- Binomial Median Filtering (alpha‑blended)
+- Binomial Weighted Median Filtering (alpha‑blended)
 - Gaussian Weighted Median Filtering (alpha‑blended)
 - Gaussian Filtering (alpha‑blended)
 - Savitzky-Golay Filtering (no alpha blend)
