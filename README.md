@@ -480,8 +480,8 @@ Visibility : `tlblPolyOrder`, `slblPolyOrder`, `tlblDerivativeOrder`, `slblDeriv
 This guide explains how different noise filters work with different types of signals. It also simply introduces Pascal's Triangle.
 
 ### Filter Comparison Table
-| Signal Pattern                                            | Rectangular Averaging | Binomial Averaging | Binomial Median Filtering | Gaussian Weighted Median Filtering | Gaussian Filtering | Savitzky‑Golay Filtering |
-|:----------------------------------------------------------|:---------------------:|:------------------:|:-------------------------:|:----------------------------------:|:------------------:|:------------------------:|
+| Signal Pattern                                            | Rectangular Averaging | Binomial Averaging | Binomial Weighted Median Filtering | Gaussian Weighted Median Filtering | Gaussian Filtering | Savitzky‑Golay Filtering |
+|:----------------------------------------------------------|:---------------------:|:------------------:|:----------------------------------:|:----------------------------------:|:------------------:|:------------------------:|
 | Occasional random noise                                   | OK                    | Good               | Very Good                 | **Excellent**                      | Good               | Very Good                |
 | Frequent random noise                                     | Poor                  | Fair               | **Excellent**             | Fair                               | Fair               | Fair                     |
 | Large slow trend changes                                  | Poor                  | Good               | Good                      | Good                               | Good               | **Excellent**            |
@@ -500,7 +500,7 @@ This guide explains how different noise filters work with different types of sig
 ### Verdict
 - **Rectangular Averaging** : Simple but effective for steady high‑frequency noise suppression.  
 - **Binomial Averaging** : A balanced middle ground, especially strong for periodic signals with moderate noise.  
-- **Binomial Median Filtering** : The most robust across datasets and metrics; excels at handling spikes (both occasional and frequent), frequent noise, and step changes, making it the overall best performer, but less consistent for consecutive spikes.   
+- **Binomial Weighted Median Filtering (BWMF)** : The most robust across datasets and metrics; excels at handling spikes (both occasional and frequent), frequent noise, and step changes, making it the overall best performer, but less consistent for consecutive spikes.   
 - **Gaussian Weighted Median Filtering (GWMF)** : A hybrid combining Gaussian smoothness with median robustness; excellent for occasional spikes and smooth‑curve preservation. 
 - **Gaussian Filtering** : Produces smooth curves and natural signal flow, but struggles with abrupt changes and extreme outliers.  
 - **Savitzky‑Golay Filtering** : Excels at preserving waveforms, trends, and mixed frequencies; ideal for scientific data and smooth curve analysis.  
@@ -684,7 +684,7 @@ This principle applies uniformly to Rectangular, Binomial Average, Binomial Medi
   - Sub‑extracts `W` coefficients from the pre‑computed full‑size `(2r + 1)` binomial array at offset `(r − symR)`
   - Re‑normalizes by the local sum; does not call `CalcBinomialCoefficients(W)` per index
 
-- Binomial Median (Weighted Median with binomial weights) :
+- Binomial Weighted Median (Weighted Median with binomial weights) :
   - Sub‑extracts `W` binomial weights from the full‑size array at offset `(r − symR)`
   - Performs weighted median over strictly in‑range values sorted by value
 
